@@ -1,0 +1,54 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Minimal Repro API",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/metrics": {
+      "get": {
+        "operationId": "getMetrics",
+        "summary": "Get metrics with tuple validation",
+        "responses": {
+          "200": {
+            "description": "Metrics data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MetricsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "MetricsResponse": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "type": "array",
+            "description": "Array of tuples [timestamp, value]",
+            "items": {
+              "type": "array",
+              "items": false,
+              "prefixItems": [
+                {
+                  "type": "integer",
+                  "description": "Timestamp"
+                },
+                {
+                  "type": "number",
+                  "description": "Value"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

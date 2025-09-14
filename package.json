@@ -1,0 +1,16 @@
+{
+  "name": "openapi-gen-boolean-schema-bug",
+  "version": "1.0.0",
+  "description": "Minimal reproduction for @tim-smart/openapi-gen boolean schema bug",
+  "scripts": {
+    "test": "./reproduce.sh"
+  },
+  "keywords": [
+    "openapi",
+    "openapi-gen",
+    "bug",
+    "reproduction"
+  ],
+  "author": "",
+  "license": "MIT"
+}
